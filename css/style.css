@@ -449,6 +449,12 @@ textarea.input { min-height: 140px; resize: vertical; }
 .notfound { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 120px var(--gutter) 60px; }
 .notfound .display { font-size: clamp(6rem, 26vw, 16rem); }
 
+/* ---------- App instalado: sem zoom por pinça ou toque duplo ---------- */
+@media (display-mode: standalone) {
+  html, body { touch-action: pan-x pan-y; }
+}
+html.is-app, html.is-app body { touch-action: pan-x pan-y; }
+
 /* ---------- Movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
