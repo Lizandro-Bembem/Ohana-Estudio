@@ -84,7 +84,7 @@
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 900);
-        weave.style.transform = "translate3d(0," + (y * 0.18) + "px,0) rotate(" + (y * 0.01) + "deg)";
+        weave.style.transform = "translate3d(0," + (y * 0.12) + "px,0)";
         ticking = false;
       });
     }, { passive: true });

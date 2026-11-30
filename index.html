@@ -49,17 +49,19 @@
     <!-- HERO -->
     <section id="inicio" class="hero" aria-labelledby="hero-title">
       <div class="hero__weave" aria-hidden="true"></div>
-      <div class="hero__badge" aria-hidden="true">
-        <svg viewBox="0 0 160 160">
-          <defs><path id="circ" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs>
-          <text><textPath href="#circ">A família dos que amam criar • Ohana •</textPath></text>
-          <circle class="dot" cx="80" cy="80" r="6"/>
-        </svg>
-      </div>
       <div class="wrap">
         <div class="hero__top">
-          <p class="hero__intro" data-reveal>Música, audiovisual e arte feitos com fé, verdade e cuidado de família.</p>
-          <p class="hero__loc" data-reveal data-reveal-delay="1">Valéria · Salvador — BA</p>
+          <div class="hero__text">
+            <p class="hero__intro" data-reveal>Música, audiovisual e arte feitos com fé, verdade e cuidado de família.</p>
+            <p class="hero__loc" data-reveal data-reveal-delay="1">Valéria · Salvador — BA</p>
+          </div>
+          <div class="hero__badge" aria-hidden="true">
+            <svg viewBox="0 0 160 160">
+              <defs><path id="circ" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs>
+              <text><textPath href="#circ">A família dos que amam criar • Ohana •</textPath></text>
+              <circle class="dot" cx="80" cy="80" r="6"/>
+            </svg>
+          </div>
         </div>
         <h1 id="hero-title" class="wordmark" data-reveal>
           <span class="sr-only">Ohana Estúdio</span>
@@ -365,7 +367,7 @@
       <div class="footer__grid">
         <div>
           <h2>Navegue</h2>
-          <ul>
+          <ul class="footer__nav">
             <li><a href="#sobre">Sobre</a></li>
             <li><a href="#servicos">Serviços</a></li>
             <li><a href="#portfolio">Portfólio</a></li>
@@ -381,9 +383,9 @@
         </div>
       </div>
       <div class="footer__legal">
-        <span>© <span data-year>2026</span> Ohana Estúdio. Valéria, Salvador — BA.</span>
-        <span class="footer__mini"><a href="privacidade.html">Privacidade</a> · <button type="button" class="linkish" data-open-consent>Cookies</button></span>
         <span>Feito com cuidado da OHANA</span>
+        <span class="footer__mini"><a href="privacidade.html">Privacidade</a> · <button type="button" class="linkish" data-open-consent>Cookies</button></span>
+        <span>© <span data-year>2026</span> Ohana Estúdio. Valéria, Salvador — BA.</span>
       </div>
     </div>
   </footer>

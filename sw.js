@@ -5,7 +5,7 @@
  * - Arquivos estáticos: responde do cache e atualiza em segundo plano.
  * Ao alterar arquivos do site, aumente VERSION para os visitantes receberem a versão nova.
  */
-const VERSION = "ohana-v1";
+const VERSION = "ohana-v2";
 const CORE = [
   "./",
   "index.html",
