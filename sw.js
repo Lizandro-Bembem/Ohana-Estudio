@@ -5,7 +5,7 @@
  * - Arquivos estáticos: responde do cache e atualiza em segundo plano.
  * Ao alterar arquivos do site, aumente VERSION para os visitantes receberem a versão nova.
  */
-const VERSION = "ohana-v3";
+const VERSION = "ohana-v4";
 const CORE = [
   "./",
   "index.html",
@@ -19,6 +19,7 @@ const CORE = [
   "js/consent.js",
   "js/main.js",
   "js/pwa.js",
+  "js/app-mode.js",
   "favicon.svg",
   "manifest.webmanifest",
   "assets/img/weave.svg",
@@ -34,7 +35,10 @@ const CORE = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(VERSION).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
+    caches.open(VERSION)
+      // cache: "reload" ignora o cache HTTP, garantindo os arquivos novos a cada versão
+      .then((cache) => cache.addAll(CORE.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
   );
 });
 
