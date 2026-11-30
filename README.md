@@ -3,14 +3,21 @@
 Site estático (HTML, CSS e JS puros, sem build nem dependências). Para ver localmente:
 
 ```
-cd site
 python -m http.server 8765
 # abra http://localhost:8765
 ```
 
-Para publicar, envie a pasta `site/` para qualquer hospedagem estática com HTTPS
+Publicado pelo GitHub Pages (branch `main`, pasta raiz). Também funciona em qualquer hospedagem estática com HTTPS
 (Netlify, Cloudflare Pages, GitHub Pages, Vercel…). O arquivo `_headers` já traz
 os cabeçalhos de segurança no formato Netlify/Cloudflare.
+
+## PWA (app instalável)
+
+- `manifest.webmanifest`, ícones em `assets/icons/` e capturas em `assets/screenshots/`.
+- `sw.js` guarda só arquivos do próprio site e mostra `offline.html` sem internet.
+- **Ao alterar qualquer arquivo do site, aumente `VERSION` em `sw.js`** (ex.: `ohana-v2`)
+  para os visitantes receberem a versão nova.
+- `404.html` usa `<base href="/Ohana-Estudio/">`; com domínio próprio, troque por `/`.
 
 ## Antes de publicar (obrigatório)
 
