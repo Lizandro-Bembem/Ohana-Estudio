@@ -60,7 +60,11 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { setMenu(false); toggle.focus(); }
     });
-    window.matchMedia("(min-width: 900px)").addEventListener("change", function () { setMenu(false); });
+    // Safari < 14 só tem addListener; sem essa checagem o erro interromperia o resto do script (filtros, formulário).
+    var mqDesktop = window.matchMedia("(min-width: 900px)");
+    var closeMenu = function () { setMenu(false); };
+    if (mqDesktop.addEventListener) mqDesktop.addEventListener("change", closeMenu);
+    else if (mqDesktop.addListener) mqDesktop.addListener(closeMenu);
   }
 
   /* ---------- Revelação ao rolar ---------- */

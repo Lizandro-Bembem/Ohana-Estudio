@@ -5,7 +5,7 @@
  * - Arquivos estáticos: responde do cache e atualiza em segundo plano.
  * Ao alterar arquivos do site, aumente VERSION para os visitantes receberem a versão nova.
  */
-const VERSION = "ohana-v4";
+const VERSION = "ohana-v5";
 const CORE = [
   "./",
   "index.html",
@@ -84,7 +84,8 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => hit);
+        // Sem rede e sem cache: devolve um erro de rede válido (respondWith não aceita undefined)
+        .catch(() => hit || Response.error());
       return hit || network;
     })
   );
